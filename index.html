@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="StrokeWalk AI: a short bilingual screening that estimates walking ability after stroke from daily-living answers.">
+<title>StrokeWalk AI</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="nav"><div class="navin">
+  <a class="brand" href="#home"><img src="favicon.svg" alt="" width="28" height="28"><span id="brand">StrokeWalk AI</span></a>
+  <nav><a href="#home">Home</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<section id="v-home" class="view">
+  <div class="hero">
+    <p class="eyebrow">For stroke patients and caregivers in Bangladesh</p>
+    <h1>How independent is daily life after a stroke?</h1>
+    <p class="lead">Answer 18 quick questions about daily activities. A machine learning model estimates whether the patient can walk independently, will need assistance, or cannot walk.</p>
+    <a class="btn" href="#questions">Start the 2-minute screening</a>
+    <p class="small" id="heroNote"></p>
+  </div>
+  <div class="stars">
+    <div class="card stat"><big>450</big><span class="small">stroke patients surveyed</span></div>
+    <div class="card stat"><big>18</big><span class="small">simple questions</span></div>
+    <div class="card stat"><big>93%</big><span class="small">test accuracy</span></div>
+    <div class="card stat"><big>0</big><span class="small">personal data collected</span></div>
+  </div>
+  <h2>How it works</h2>
+  <div class="steps3">
+    <div class="card"><span class="num">1</span><b>Answer 18 questions</b><p>Age, weight, height, stroke type, time since stroke, eating, swallowing, memory, bathing, dressing, toilet use and stairs. About 2 minutes.</p></div>
+    <div class="card"><span class="num">2</span><b>See the estimate</b><p>The model, trained on 450 stroke patients in Dhaka, shows the chance of each walking-ability level and the answers that mattered most.</p></div>
+    <div class="card"><span class="num">3</span><b>Plan next steps</b><p>Read simple tips, print the result, and discuss it with a doctor or physiotherapist.</p></div>
+  </div>
+  <h2>Who is this for?</h2>
+  <div class="card"><p>Stroke survivors, family caregivers, health workers and researchers who want a quick idea of how well a patient may walk and manage daily tasks. It does not replace a clinical assessment.</p></div>
+  <h2>Your privacy</h2>
+  <div class="card" id="privacy"></div>
+</section>
+
+<section id="v-about" class="view" hidden>
+  <h1>About the model</h1>
+  <div class="card"><b>Data</b><p>A survey of 450 post-stroke patients in Dhaka city with 30 questions each. Walking ability has three classes: can walk independently (181 patients, 40%), needs assistance to walk (171, 38%) and cannot walk at all (98, 22%). Ages ranged from 31 to 75 years (average 54); 381 were male and 69 female; 286 had an ischemic and 164 a hemorrhagic stroke.</p></div>
+  <div class="card"><b>Models compared</b><p>Seven models were tested in the project notebook. The table shows the six whose results are reported on 90 unseen patients (macro F1 averages the three classes equally).</p>
+    <div style="overflow-x:auto"><table><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th></tr>
+    <tr><td>Decision Tree</td><td>100.0%</td><td>1.000</td></tr><tr><td>Gradient Boosting</td><td>100.0%</td><td>1.000</td></tr>
+    <tr><td><b>Logistic Regression (used here</b></td><td><b>93.3%</b></td><td><b>0.942</b></td></tr>
+    <tr><td>SVM</td><td>92.2%</td><td>0.932</td></tr><tr><td>KNN</td><td>92.2%</td><td>0.933</td></tr><tr><td>Random Forest</td><td>90.0%</td><td>0.912</td></tr></table></div>
+    <p>Logistic Regression is used because it is small (5 KB), gives probabilities, and runs directly in your browser. The 100% scores of two tree models on only 90 patients should be treated with caution.</p></div>
+  <div class="card"><b>What matters most</b><p>Climbing stairs, moving from bed to chair, and bathing were the strongest signals, followed by drinking alone, memory problems and bowel control. Age had almost no effect.</p></div>
+  <div class="card"><b>Limits</b><p>Small sample from one city, about 85% male, self-reported answers, and no outside validation yet. Walking-aid and assistive-device answers were left out so the model does not simply repeat the answer. Results may differ for other patients.</p></div>
+</section>
+
+<section id="v-questions" class="view" hidden>
+  <div class="card warn"><b>Before you start</b>
+    <p>This is a screening tool, not a medical diagnosis. If someone has sudden weakness, a drooping face, slurred speech or a severe headache, call <b class="em"></b> or go to a hospital immediately.</p>
+    <p class="small">Answer for the patient as they are now. If unsure, choose the closest answer.</p></div>
+  <div class="progress"><i id="pbar"></i></div><p class="small" id="plabel"></p>
+  <form id="f" onsubmit="return false"><p class="small">Loading model…</p></form>
+  <p class="err" id="err" role="alert"></p>
+  <div class="actions"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" disabled>Next</button></div>
+</section>
+
+<section id="v-result" class="view" hidden>
+  <h1>Your result</h1>
+  <div class="card"><p class="small">Most likely walking ability</p><div id="top"></div><p id="meaning"></p><div id="bars" style="margin-top:14px"></div><p class="small">Percentages are model estimates, not certainties.</p><p class="small" id="saved"></p></div>
+  <div class="card"><b>What influenced this result</b><div id="why"></div></div>
+  <div class="card"><details><summary>Your answers</summary><div id="answers"></div></details></div>
+  <h2>Small steps that can help this week</h2>
+  <div class="card" id="tips"></div>
+  <div class="card"><b>See a doctor soon if</b><ul class="list"><li>New weakness, face drooping, or trouble speaking appears suddenly.</li><li>The patient falls, or walking suddenly becomes harder.</li><li>Choking, repeated coughing while eating, or sudden confusion.</li></ul></div>
+  <div class="card warn"><p>A screening tool, not a diagnosis. Please share this with a doctor or physiotherapist. Emergency: <b class="em"></b>.</p></div>
+  <div class="actions"><button class="btn ghost" onclick="window.print()">Print</button><a class="btn" href="#home" id="again">Start again</a></div>
+</section>
+</main>
+<footer><p id="foot"></p><p class="small">A screening tool, not a diagnosis.</p></footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
